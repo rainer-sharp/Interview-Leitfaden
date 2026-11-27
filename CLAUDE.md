@@ -7,3 +7,4 @@
 - Ein Paket aus docs/TASKS.md pro Sitzung; danach abhaken und kurz notieren, was offen ist.
 - Keine neuen Abhängigkeiten ohne Begründung im Commit-Text.
 - Alles muss im Container laufen: docker compose up --build muss grün starten.
+- Keine Commits selbständig durchführen
