@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { api } from '../api'
+import { followProject } from '../stores/project'
 import type { Group, ImportPreview, Questionnaire } from '../types'
 
 const props = defineProps<{ id: number }>()
@@ -75,6 +76,7 @@ async function save() {
 onMounted(async () => {
   try {
     group.value = await api.get<Group>(`/groups/${props.id}`)
+    followProject(group.value.projekt_id)
   } catch (e) {
     error.value = (e as Error).message
   }

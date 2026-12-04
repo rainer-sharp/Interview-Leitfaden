@@ -180,3 +180,12 @@ def test_exports_contain_project(client, project):
     assert "- **Projekt:** Lieferanten 2026" in md
     csv = client.get(f"/api/interviews/{interview['id']}/export.csv").text
     assert ";Lieferanten 2026;Lager;Leitfaden;" in csv
+
+
+def test_multiline_description_is_kept(client):
+    text = "Befragung der Lieferanten\n\nZiele:\n- Lieferzeiten\n- Bestellwege"
+    project = new_project(client, "Mehrzeilig", beschreibung=text)
+    assert client.get(f"/api/projekte/{project['id']}").json()["beschreibung"] == text
+    updated = client.put(f"/api/projekte/{project['id']}", json={"name": "Mehrzeilig", "beschreibung": text + "\n- Preise"})
+    assert updated.json()["beschreibung"].endswith("- Bestellwege\n- Preise")
+    assert text in client.get(f"/api/projekte/{project['id']}/export.md").text

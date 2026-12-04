@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { api } from '../api'
 import ProjectAnalysisPanel from '../components/ProjectAnalysisPanel.vue'
@@ -101,9 +101,21 @@ async function save() {
   }
 }
 
-onMounted(async () => {
+async function loadProject() {
+  error.value = message.value = membersMessage.value = ''
   try {
     fill(await api.get<Project>(`/projekte/${props.id}`))
+  } catch (e) {
+    error.value = (e as Error).message
+  }
+}
+
+// Projekt oben gewechselt: dieselbe Ansicht bleibt, nur die ID ändert sich
+watch(() => props.id, loadProject)
+
+onMounted(async () => {
+  await loadProject()
+  try {
     const llm = await api.get<LlmSettings>('/einstellungen/llm')
     general.ki_anweisung = llm.anweisung
     general.ki_analyse_anweisung = llm.analyse_anweisung
@@ -120,6 +132,8 @@ onMounted(async () => {
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h1 class="page-title">{{ project?.name ?? 'Projekt' }}</h1>
+        <!-- eine Zeile, sonst zeigt whitespace-pre-line den Umbruch der Vorlage mit an -->
+        <p v-if="project?.beschreibung" class="mt-1 whitespace-pre-line" data-testid="project-description">{{ project.beschreibung }}</p>
         <p v-if="project" class="muted">
           {{ project.gruppen }} {{ project.gruppen === 1 ? 'Gruppe' : 'Gruppen' }} · {{ project.interviews }}
           {{ project.interviews === 1 ? 'Interview' : 'Interviews' }}
@@ -180,7 +194,7 @@ onMounted(async () => {
         </div>
         <div>
           <label class="label" for="p-desc">Beschreibung</label>
-          <input id="p-desc" v-model="form.beschreibung" class="input" />
+          <textarea id="p-desc" v-model="form.beschreibung" class="input min-h-28 resize-y" rows="4"></textarea>
         </div>
 
         <div v-for="item in INSTRUCTIONS" :key="item.field" class="space-y-2 border-t border-stone-200 pt-4">

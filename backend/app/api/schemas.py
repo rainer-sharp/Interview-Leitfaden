@@ -90,6 +90,7 @@ class QuestionOut(Orm):
 
 class QuestionnaireOut(QuestionnaireSummary):
     group_name: str
+    projekt_id: int
     questions: list[QuestionOut]
 
 

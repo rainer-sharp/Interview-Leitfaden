@@ -112,3 +112,18 @@ def test_order_rejects_incomplete_or_foreign_lists(client):
     assert client.put(url, json=[item(a), item(a)]).status_code == 422
     assert client.put(url, json=[item(a), item(foreign)]).status_code == 422
     assert client.put(url, json=[item(a), item(b)]).status_code == 200
+
+
+def test_group_multiline_description_is_kept(client):
+    text = "Mitarbeitende im Lager\n\n- Wareneingang\n- Versand"
+    group = client.post("/api/groups", json={"name": "Lager", "beschreibung": text}).json()
+    assert client.get(f"/api/groups/{group['id']}").json()["beschreibung"] == text
+    updated = client.put(f"/api/groups/{group['id']}", json={"name": "Lager", "beschreibung": text + "\n- Inventur"})
+    assert updated.json()["beschreibung"] == text + "\n- Inventur"
+
+
+def test_catalog_detail_names_its_project(client):
+    project = client.post("/api/projekte", json={"name": "Zweites"}).json()
+    group = client.post("/api/groups", json={"name": "Lager", "projekt_id": project["id"]}).json()
+    catalog = client.post(f"/api/groups/{group['id']}/questionnaires", json={"name": "Leitfaden"}).json()
+    assert client.get(f"/api/questionnaires/{catalog['id']}").json()["projekt_id"] == project["id"]

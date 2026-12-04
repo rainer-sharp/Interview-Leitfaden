@@ -11,10 +11,16 @@ const name = ref('')
 const beschreibung = ref('')
 const error = ref('')
 
+// Nur die Antwort auf die letzte Anfrage zählt, sonst überschreibt bei schnellem Projektwechsel eine ältere
+let request = 0
+
 async function load() {
+  const mine = ++request
   try {
     const projectId = await ensureProject()
-    groups.value = await api.get<Group[]>(`/groups?projekt_id=${projectId}`)
+    const list = await api.get<Group[]>(`/groups?projekt_id=${projectId}`)
+    if (mine !== request) return
+    groups.value = list
     loaded.value = true
   } catch (e) {
     error.value = (e as Error).message
@@ -51,7 +57,7 @@ watch(currentProjectId, load)
       <li v-for="group in groups" :key="group.id">
         <RouterLink :to="`/gruppen/${group.id}`" class="card block hover:border-accent-600">
           <span class="block font-medium">{{ group.name }}</span>
-          <span v-if="group.beschreibung" class="muted block">{{ group.beschreibung }}</span>
+          <span v-if="group.beschreibung" class="muted block whitespace-pre-line">{{ group.beschreibung }}</span>
           <span class="muted mt-1 block">
             {{ group.questionnaires.length }}
             {{ group.questionnaires.length === 1 ? 'Katalog' : 'Kataloge' }}
@@ -61,16 +67,16 @@ watch(currentProjectId, load)
     </ul>
     <p v-else-if="loaded" class="muted">Noch keine Gruppen in diesem Projekt. Legen Sie unten die erste an.</p>
 
-    <form class="card grid gap-3 sm:grid-cols-[1fr_2fr_auto] sm:items-end" @submit.prevent="create">
+    <form class="card grid gap-3" @submit.prevent="create">
       <div>
         <label class="label" for="group-name">Neue Gruppe</label>
         <input id="group-name" v-model="name" class="input" required placeholder="z. B. Lagerpersonal" />
       </div>
       <div>
         <label class="label" for="group-desc">Beschreibung (optional)</label>
-        <input id="group-desc" v-model="beschreibung" class="input" />
+        <textarea id="group-desc" v-model="beschreibung" class="input min-h-24 resize-y" rows="3"></textarea>
       </div>
-      <button class="btn btn-primary">Anlegen</button>
+      <button class="btn btn-primary justify-self-start">Anlegen</button>
     </form>
   </main>
 </template>

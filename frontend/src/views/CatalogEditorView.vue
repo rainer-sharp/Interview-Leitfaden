@@ -4,6 +4,7 @@ import { computed, onMounted, ref } from 'vue'
 import type { Directive } from 'vue'
 import { RouterLink } from 'vue-router'
 import { api } from '../api'
+import { followProject } from '../stores/project'
 import QuestionForm, { type QuestionDraft } from '../components/QuestionForm.vue'
 import { moveBetweenSections, moveSection, moveStep, renameSection, toSections } from '../stores/catalogOrder'
 import type { Question, Questionnaire } from '../types'
@@ -36,6 +37,7 @@ async function load() {
   try {
     catalog.value = await api.get<Questionnaire>(`/questionnaires/${props.id}`)
     questions.value = catalog.value.questions
+    followProject(catalog.value.projekt_id)
   } catch (e) {
     error.value = (e as Error).message
   }

@@ -45,7 +45,12 @@ def group_out(group: Group) -> dict:
 
 
 def catalog_out(catalog: Questionnaire) -> dict:
-    return {**summary(catalog), "group_name": catalog.group.name, "questions": catalog.questions}
+    return {
+        **summary(catalog),
+        "group_name": catalog.group.name,
+        "projekt_id": catalog.group.project_id,
+        "questions": catalog.questions,
+    }
 
 
 def _commit_or_conflict(db: Db, detail: str) -> None:

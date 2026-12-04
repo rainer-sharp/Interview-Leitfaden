@@ -45,6 +45,7 @@ export interface Question {
 
 export interface Questionnaire extends QuestionnaireSummary {
   group_name: string
+  projekt_id: number
   questions: Question[]
 }
 

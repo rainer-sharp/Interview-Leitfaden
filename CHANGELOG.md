@@ -4,8 +4,24 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+### Changed
+
 - Version number from the release tag (`git describe --tags`) instead of the commit id, shown in a footer on every
   page together with license and project link; `scripts/update.sh` builds with this version.
+- Project and group descriptions can span several lines: larger, resizable input fields; line breaks are kept in
+  the lists, on the detail pages and in the PDF of the project analysis.
+- README: the complete workflow can run locally without any cloud service, from recording the interview (e.g. with
+  Linphone or OBS Studio) to transcription and AI evaluation on your own servers; models used during development.
+
+### Fixed
+
+- Switching the project at the top now switches completely: pages that belong to a project (group, question
+  catalog, import) return to the group overview of the new project, the project details show the newly selected
+  project.
+- Opening a group or question catalog of another project (e.g. via a link) selects that project at the top.
+- Switching projects quickly could show the list of the previously selected project.
+- `opentelemetry-api` pinned to 1.45.2: version 1.46 breaks FastAPI 0.162.2 (`TypeError: get_logger()`), so a fresh
+  installation or `scripts/update.sh --no-cache` would not start.
 
 ## [1.0.0] – 2026-11-15
 

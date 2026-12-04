@@ -30,6 +30,21 @@ export function setCurrentProject(id: number) {
   }
 }
 
+/** Objekt aus einem anderen Projekt geöffnet (z. B. per Link): Auswahl oben angleichen. */
+export function followProject(id: number) {
+  if (id !== currentProjectId.value) setCurrentProject(id)
+}
+
+/**
+ * Wohin nach dem Wechsel oben? Seiten, die zu einem Projekt gehören (Gruppe, Katalog, Import), zeigen sonst weiter
+ * das alte Projekt: zur Gruppenübersicht des neuen. Projektdetails: die des neuen Projekts. Sonst bleiben (null).
+ */
+export function routeAfterProjectSwitch(path: string, id: number): string | null {
+  if (/^\/projekte\/\d+/.test(path)) return `/projekte/${id}`
+  if (/^\/(gruppen|kataloge)\//.test(path)) return '/'
+  return null
+}
+
 /** Wählt ein gültiges Projekt: das gemerkte, wenn es noch existiert, sonst das älteste. */
 export function pickProject(list: Pick<Project, 'id'>[], wanted: number | null): number | null {
   if (wanted !== null && list.some((p) => p.id === wanted)) return wanted

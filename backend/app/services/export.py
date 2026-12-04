@@ -321,7 +321,7 @@ def analysis_html(project) -> str:
     analysis = project.analysis
     parts = [_head(), f"<h1>KI-Analyse: Projekt {e(project.name)}</h1>"]
     if project.beschreibung:
-        parts.append(f"<p>{e(project.beschreibung)}</p>")
+        parts.append(f"<p style='white-space: pre-line'>{e(project.beschreibung)}</p>")
     parts.append(f"<p class='ki-note'>{e(_analysis_note(analysis))}</p>")
     if analysis.kurzfassung.strip():
         parts.append(f"<h2>Kurzzusammenfassung</h2><div class='ki'>{markdown_html(analysis.kurzfassung.strip())}</div>")

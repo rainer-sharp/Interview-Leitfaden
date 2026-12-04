@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { api } from '../api'
-import { loadProjects, projects } from '../stores/project'
+import { followProject, loadProjects, projects } from '../stores/project'
 import type { Group, QuestionnaireSummary } from '../types'
 
 const props = defineProps<{ id: number }>()
@@ -28,6 +28,7 @@ async function guarded(action: () => Promise<void>) {
 const load = () =>
   guarded(async () => {
     group.value = await api.get<Group>(`/groups/${props.id}`)
+    followProject(group.value.projekt_id)
   })
 
 function startEdit() {
@@ -45,6 +46,7 @@ const saveEdit = () =>
       projekt_id: editProject.value,
     })
     editing.value = false
+    followProject(group.value.projekt_id) // Gruppe in ein anderes Projekt verschoben: dorthin mitgehen
     await loadProjects() // Zähler in der Projektliste
   })
 
@@ -84,7 +86,7 @@ onMounted(load)
         </div>
         <div>
           <label class="label" for="edit-desc">Beschreibung</label>
-          <input id="edit-desc" v-model="editDesc" class="input" />
+          <textarea id="edit-desc" v-model="editDesc" class="input min-h-28 resize-y" rows="4"></textarea>
         </div>
         <div v-if="projects.length > 1">
           <label class="label" for="edit-project">Projekt</label>
@@ -103,7 +105,7 @@ onMounted(load)
       <div v-else class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 class="page-title">{{ group.name }}</h1>
-          <p v-if="group.beschreibung" class="muted">{{ group.beschreibung }}</p>
+          <p v-if="group.beschreibung" class="muted whitespace-pre-line">{{ group.beschreibung }}</p>
           <p class="muted">Projekt: {{ group.projekt_name }}</p>
         </div>
         <div class="flex gap-2">

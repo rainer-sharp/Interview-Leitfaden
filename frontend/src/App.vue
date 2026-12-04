@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { watch } from 'vue'
-import { RouterLink, RouterView, useRoute } from 'vue-router'
-import { currentProjectId, loadProjects, projects, setCurrentProject } from './stores/project'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
+import { currentProjectId, loadProjects, projects, routeAfterProjectSwitch, setCurrentProject } from './stores/project'
 import { currentUser, isAdmin, logout } from './stores/session'
 import { formatVersion, loadedVersion, reloadApp, updateAvailable } from './stores/version'
 
 const route = useRoute()
+const router = useRouter()
 const PROJECT_URL = 'https://github.com/rainer-sharp/Interview-Leitfaden'
 
 // Projektliste für die Auswahl oben, sobald eine angemeldete Seite offen ist.
@@ -18,7 +19,10 @@ watch(
 )
 
 function onProject(event: Event) {
-  setCurrentProject(Number((event.target as HTMLSelectElement).value))
+  const id = Number((event.target as HTMLSelectElement).value)
+  setCurrentProject(id)
+  const target = routeAfterProjectSwitch(route.path, id)
+  if (target) router.push(target)
 }
 
 async function signOut() {

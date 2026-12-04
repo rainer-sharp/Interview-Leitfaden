@@ -17,12 +17,17 @@ const shown = computed(() =>
   onlyMine.value ? interviews.value.filter((i) => i.interviewer_id === currentUser.value?.id) : interviews.value,
 )
 
+// Nur die Antwort auf die letzte Anfrage zählt, sonst überschreibt bei schnellem Projektwechsel eine ältere
+let request = 0
+
 async function load() {
+  const mine = ++request
   try {
     const projectId = await ensureProject()
-    interviews.value = await api.get<InterviewSummary[]>(
-      allProjects.value ? '/interviews' : `/interviews?projekt_id=${projectId}`,
-    )
+    const path = allProjects.value ? '/interviews' : `/interviews?projekt_id=${projectId}`
+    const list = await api.get<InterviewSummary[]>(path)
+    if (mine !== request) return
+    interviews.value = list
     loaded.value = true
   } catch (e) {
     error.value = (e as Error).message

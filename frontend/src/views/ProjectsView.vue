@@ -91,7 +91,7 @@ onMounted(load)
               {{ project.name }}
               <span v-if="project.id === currentProjectId" class="ml-1 text-xs text-accent-800">(aktuell)</span>
             </div>
-            <div v-if="project.beschreibung" class="muted">{{ project.beschreibung }}</div>
+            <div v-if="project.beschreibung" class="muted whitespace-pre-line">{{ project.beschreibung }}</div>
             <div class="muted mt-1">
               {{ project.gruppen }} {{ project.gruppen === 1 ? 'Gruppe' : 'Gruppen' }} · {{ project.kataloge }}
               {{ project.kataloge === 1 ? 'Katalog' : 'Kataloge' }} · {{ project.interviews }}
@@ -134,16 +134,16 @@ onMounted(load)
       </li>
     </ul>
 
-    <form v-if="loaded" class="card grid gap-3 sm:grid-cols-[1fr_2fr_auto] sm:items-end" @submit.prevent="create">
+    <form v-if="loaded" class="card grid gap-3" @submit.prevent="create">
       <div>
         <label class="label" for="project-name">Neues Projekt</label>
         <input id="project-name" v-model="name" class="input" required maxlength="200" placeholder="z. B. Lieferanten 2027" />
       </div>
       <div>
         <label class="label" for="project-desc">Beschreibung (optional)</label>
-        <input id="project-desc" v-model="beschreibung" class="input" />
+        <textarea id="project-desc" v-model="beschreibung" class="input min-h-24 resize-y" rows="3"></textarea>
       </div>
-      <button class="btn btn-primary">Anlegen</button>
+      <button class="btn btn-primary justify-self-start">Anlegen</button>
     </form>
   </main>
 </template>
