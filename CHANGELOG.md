@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+## [1.1.0] – 2026-12-04
+
 ### Added
 
 - Create a question catalog for a group with AI: the app builds a prompt from the project and group descriptions,
@@ -20,7 +22,8 @@ All notable changes to this project are documented here. Versions follow [Semant
 - `scripts/anleitung-pdf.sh` (`make anleitung-pdf`) regenerates the user manual PDF from the Markdown source;
   layout in `docs/anleitung-pdf.css`.
 - README: the complete workflow can run locally without any cloud service, from recording the interview (e.g. with
-  Linphone or OBS Studio) to transcription and AI evaluation on your own servers; models used during development.
+  Linphone or OBS Studio) to transcription and AI evaluation on your own servers; models and hardware used during
+  development.
 
 ### Fixed
 
@@ -64,4 +67,6 @@ question through an interview and helps evaluate the results.
 - Running transcriptions and LLM requests cannot be cancelled on the server side.
 - Very large projects are truncated for the project analysis instead of being processed in several passes.
 
+[Unreleased]: https://github.com/rainer-sharp/Interview-Leitfaden/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/rainer-sharp/Interview-Leitfaden/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/rainer-sharp/Interview-Leitfaden/releases/tag/v1.0.0

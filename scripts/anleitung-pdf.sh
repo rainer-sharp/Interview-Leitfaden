@@ -6,6 +6,7 @@
 # Aufruf im Repo-Verzeichnis:
 #   scripts/anleitung-pdf.sh              Python aus .venv
 #   PY=/pfad/zu/python scripts/anleitung-pdf.sh
+#   VERSION=v1.1.0 scripts/anleitung-pdf.sh   vor einem Release: Version des kommenden Tags aufs Deckblatt
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -20,7 +21,7 @@ trap 'rm -rf "$work"' EXIT
 
 # Die erste Zeile (Titel) entfällt, sie steht auf dem Deckblatt.
 tail -n +2 docs/BEDIENUNGSANLEITUNG.md | pandoc -f gfm -t html5 -o "$work/body.html"
-version=$(git describe --tags --always 2>/dev/null || echo "unbekannt")
+version="${VERSION:-$(git describe --tags --always 2>/dev/null || echo "unbekannt")}"
 
 "$PY" - "$work/body.html" "$version" docs/anleitung-pdf.css docs/Bedienungsanleitung.pdf <<'PYEOF'
 import html
@@ -55,4 +56,4 @@ document = (
 )
 HTML(string=document).write_pdf(target, stylesheets=[css_file])
 PYEOF
-echo "Erzeugt: docs/Bedienungsanleitung.pdf (Git-Stand $version)"
+echo "Erzeugt: docs/Bedienungsanleitung.pdf (Version $version)"
