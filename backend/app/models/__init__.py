@@ -83,6 +83,9 @@ class Group(Base):
     questionnaires: Mapped[list["Questionnaire"]] = relationship(
         back_populates="group", cascade="all, delete-orphan", order_by="Questionnaire.name, Questionnaire.version"
     )
+    generation: Mapped["CatalogGeneration | None"] = relationship(
+        back_populates="group", cascade="all, delete-orphan", uselist=False
+    )
 
 
 class Questionnaire(Base):
@@ -220,6 +223,31 @@ class ProjectAnalysis(Base):
     fertig_am: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     project: Mapped[Project] = relationship(back_populates="analysis")
+
+
+class CatalogGeneration(Base):
+    """Letzter KI-Entwurf eines Fragenkatalogs für eine Gruppe; das Ergebnis wird als Katalog importiert."""
+
+    __tablename__ = "catalog_generation"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    group_id: Mapped[int] = mapped_column(ForeignKey("group.id", ondelete="CASCADE"), unique=True)
+    status: Mapped[str] = mapped_column(String(20), default="wartend")  # wartend | laeuft | fertig | fehler
+    anzahl: Mapped[int] = mapped_column(Integer)  # gewünschte Zahl an Fragen
+    name: Mapped[str] = mapped_column(String(200))  # Name des Katalogs, der angelegt wird
+    prompt: Mapped[str] = mapped_column(Text)  # so an das Modell geschickt
+    fehler: Mapped[str] = mapped_column(Text, default="")
+    hinweise: Mapped[str] = mapped_column(Text, default="")  # z. B. weniger Fragen geliefert als gewünscht
+    modell: Mapped[str] = mapped_column(String(300), default="")
+    questionnaire_id: Mapped[int | None] = mapped_column(
+        ForeignKey("questionnaire.id", ondelete="SET NULL"), nullable=True
+    )
+    fragen: Mapped[int] = mapped_column(Integer, default=0)  # so viele wurden importiert
+    gestartet_am: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    fertig_am: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    group: Mapped[Group] = relationship(back_populates="generation")
+    questionnaire: Mapped["Questionnaire | None"] = relationship()
 
 
 class Setting(Base):

@@ -10,24 +10,26 @@ importierte Fragenkataloge, je Frage eine Notiz mit Autosave und am Ende einen E
 Vom Gespräch bis zur Auswertung kann alles auf eigenen Rechnern im eigenen Netz laufen. Interviews, Aufnahmen und
 Transkripte verlassen es dann nicht:
 
-1. **Gespräch führen und aufnehmen** – lokal, z. B. mit [Linphone](https://www.linphone.org/) (freies
+1. **Leitfaden entwerfen** – ein Sprachmodell auf dem eigenen Server schlägt aus Projekt- und Gruppenbeschreibung
+   einen Fragenkatalog vor, der automatisch importiert wird; alternativ Import aus CSV, Excel oder JSON.
+2. **Gespräch führen und aufnehmen** – lokal, z. B. mit [Linphone](https://www.linphone.org/) (freies
    SIP-Softphone, zeichnet Telefonate auf dem eigenen Rechner auf) oder [OBS Studio](https://obsproject.com/)
    (getrennte Tonspuren für eigene Stimme und Gesprächspartner ergeben die genaueste Sprecherzuordnung).
-2. **Leitfaden abarbeiten** – Frage für Frage in der App, Notizen werden laufend gespeichert.
-3. **Transkribieren** – Aufnahme an das Interview hängen, ein Sprachmodell auf dem eigenen Server schreibt mit
+3. **Leitfaden abarbeiten** – Frage für Frage in der App, Notizen werden laufend gespeichert.
+4. **Transkribieren** – Aufnahme an das Interview hängen, ein Sprachmodell auf dem eigenen Server schreibt mit
    Zeitmarken und Sprechern mit.
-4. **Auswerten** – ein Sprachmodell auf dem eigenen Server fasst einzelne Interviews zusammen, bewertet sie und
+5. **Auswerten** – ein Sprachmodell auf dem eigenen Server fasst einzelne Interviews zusammen, bewertet sie und
    analysiert ganze Projekte.
-5. **Exportieren** – als PDF, Markdown, CSV oder JSON.
+6. **Exportieren** – als PDF, Markdown, CSV oder JSON.
 
 Die KI-Schritte sind optional. Die App spricht dafür jeden OpenAI-kompatiblen Endpunkt an (z. B.
 [vLLM](https://github.com/vllm-project/vllm)); wer stattdessen einen externen Dienst einträgt, schickt Transkripte
-und Notizen dorthin. Entwickelt und getestet mit:
+und Notizen (bzw. Projekt- und Gruppenbeschreibungen) dorthin. Entwickelt und getestet mit:
 
 | Aufgabe | Modell | Hardware |
 |---|---|---|
 | Transkription (Sprache → Text, mit Sprecherzuordnung) | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-NVFP4` | DGX Spark |
-| Bewertung und Analyse (Sprachmodell) | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | DGX Spark |
+| Fragenkataloge, Bewertung und Analyse (Sprachmodell) | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | DGX Spark |
 
 Andere Modelle sind möglich; Server und Modell werden in der App unter „Einstellungen“ eingetragen.
 
@@ -202,6 +204,7 @@ Voraussetzungen: Python 3.12, Node 22+.
 ```sh
 make setup     # .venv, npm ci, Playwright-Browser
 make test      # pytest, Vitest, Playwright-E2E (baut das Frontend und startet einen Testserver)
+make anleitung-pdf   # docs/Bedienungsanleitung.pdf nach Änderungen an der Anleitung neu erzeugen (braucht pandoc)
 ```
 
 Struktur: `backend/app/{api,models,services,importers}`, `frontend/src/{views,components,stores}`, Testdateien in

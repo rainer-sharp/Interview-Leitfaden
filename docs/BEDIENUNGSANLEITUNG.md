@@ -113,10 +113,14 @@ Seite **Gruppen** (Startseite). Angezeigt werden die Gruppen des aktuellen Proje
 - **Bearbeiten:** Name, Beschreibung und Projekt ändern.
 - **Löschen:** nur möglich, solange die Gruppe keine Interviews hat.
 
-In der Gruppe gibt es zwei Wege zu einem Katalog:
+In der Gruppe gibt es drei Wege zu einem Katalog:
 
 - **Fragenliste importieren** – aus einer Datei (Abschnitt 5),
+- **Fragenkatalog mit KI erstellen** – aus Projekt- und Gruppenbeschreibung (Abschnitt 5, letzter Teil),
 - **Leeren Katalog anlegen** – Namen eingeben, **Anlegen**, Fragen dann von Hand eintragen (Abschnitt 6).
+
+Beschreibungen von Projekt und Gruppe dürfen mehrere Zeilen und Absätze haben. Es lohnt sich, dort Ziele, Themen
+und die Zielgruppe festzuhalten: Die KI nutzt genau diese Texte, um Fragen vorzuschlagen.
 
 ## 5. Fragenkataloge importieren
 
@@ -155,6 +159,32 @@ oder **JSON**. Eine fertige Vorlage erhalten Sie über **Beispieldatei herunterl
      ihre Fragen,
    - **An bestehenden Katalog anhängen** – die Fragen kommen ans Ende.
 4. Auf **… Fragen speichern** klicken. Erst jetzt wird gespeichert.
+
+### Fragenkatalog mit KI erstellen
+
+Unten auf der Seite einer Gruppe steht der Bereich **Fragenkatalog mit KI erstellen**. Voraussetzung ist ein
+eingerichteter LLM-Server (Abschnitt 13). Es ist derselbe wie für die KI-Bewertung und die Projektanalyse.
+
+1. **Anzahl Fragen** festlegen (1 bis 100, vorgeschlagen sind 15).
+2. **Name des Katalogs** eintragen (Vorschlag „KI-Entwurf“).
+3. Optional **Prompt ansehen und anpassen** aufklappen. Die App erstellt den Prompt automatisch aus der Beschreibung
+   des Projekts, der Beschreibung der Gruppe, der gewünschten Anzahl und einer Beschreibung des Importformats. Sie
+   können ihn ändern, etwa um Themen vorzugeben. Den Abschnitt „Ausgabeformat“ bitte stehen lassen, sonst lässt sich
+   die Antwort nicht importieren. **Automatisch erstellten Prompt wiederherstellen** nimmt Ihre Änderungen zurück.
+4. **Fragen erstellen** klicken. Das dauert meist unter einer Minute, bei vielen Fragen auch länger. Die Seite darf
+   geschlossen werden, der Auftrag läuft auf dem Server weiter.
+
+Danach werden die Fragen **automatisch importiert**: als neuer Katalog oder, wenn es den Namen in der Gruppe schon
+gibt, als dessen **neue Version**. Bestehende Kataloge bleiben unverändert. Mit **Katalog öffnen** prüfen und
+bearbeiten Sie den Entwurf wie jeden anderen Katalog (Abschnitt 6).
+
+Die KI verwendet die Fragetypen `text`, `skala` und `ja_nein`, gliedert die Fragen in Abschnitte und markiert
+Kernfragen als Pflichtfragen. Liefert sie mehr Fragen als gewünscht, werden die ersten übernommen. Liefert sie
+weniger, erscheint ein Hinweis. Ist die Antwort nicht als Fragenliste lesbar, wird nichts angelegt und eine
+Fehlermeldung erscheint; dann einfach erneut starten.
+
+Fehlt die Beschreibung von Projekt oder Gruppe, weist ein gelber Hinweis darauf hin. Ohne Beschreibung kennt die KI
+nur die Namen und schlägt entsprechend allgemeine Fragen vor.
 
 ## 6. Fragenkataloge bearbeiten
 
@@ -389,6 +419,8 @@ Seite **Einstellungen**. Meist richtet die Administration das einmalig ein.
 - **Verbindung testen** zeigt, welches Modell verwendet wird.
 - **Anweisung für die Interview-Bewertung** und **Anweisung für die Projekt-Analyse** – die allgemeinen Anweisungen
   für alle Projekte ohne eigene. **Vorgabe wiederherstellen** setzt sie auf den Auslieferungszustand zurück.
+- Derselbe Server erstellt auch Fragenkataloge mit KI (Abschnitt 5). Deren Prompt wird je Auftrag automatisch
+  erstellt und lässt sich dort anpassen.
 
 **Speichern** gilt jeweils für den Bereich, in dem der Knopf steht.
 

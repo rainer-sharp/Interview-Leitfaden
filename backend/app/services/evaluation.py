@@ -257,16 +257,16 @@ def requeue_interrupted() -> int:
 
 
 def _process_any() -> bool:
-    """Ein Thread für alle LLM-Aufträge: erst Interviews, dann Projekt-Analysen."""
-    from app.services import project_analysis  # spät: das Modul importiert dieses
+    """Ein Thread für alle LLM-Aufträge: erst Interviews, dann Projekt-Analysen, dann Katalog-Entwürfe."""
+    from app.services import catalog_generation, project_analysis  # spät: die Module importieren dieses
 
-    return process_next() or project_analysis.process_next()
+    return process_next() or project_analysis.process_next() or catalog_generation.process_next()
 
 
 def _recover_all() -> int:
-    from app.services import project_analysis
+    from app.services import catalog_generation, project_analysis
 
-    return requeue_interrupted() + project_analysis.requeue_interrupted()
+    return requeue_interrupted() + project_analysis.requeue_interrupted() + catalog_generation.requeue_interrupted()
 
 
 worker = Worker(process=_process_any, recover=_recover_all, name="ki-bewertung")

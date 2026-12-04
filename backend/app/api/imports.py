@@ -10,7 +10,7 @@ from app.api.access import Me
 from app.api.deps import Db
 from app.api.schemas import QuestionnaireOut
 from app.importers.parser import ParseResult, parse_file
-from app.models import Group, Question, Questionnaire
+from app.models import Questionnaire
 from app.services import audit, catalog as catalog_service
 
 router = APIRouter(prefix="/import")
@@ -75,19 +75,7 @@ async def save(
             )
             db.add(catalog)
 
-    # Im Katalog zählt nur die Reihenfolge: lückenlos nummerieren, beim Anhängen hinter den Bestand.
-    offset = max((q.position for q in catalog.questions), default=0)
-    for number, row in enumerate(result.rows, start=offset + 1):
-        catalog.questions.append(
-            Question(
-                position=number,
-                abschnitt=row.abschnitt,
-                text=row.frage,
-                hinweis=row.hinweis,
-                pflicht=row.pflicht,
-                typ=row.typ,
-            )
-        )
+    catalog_service.add_rows(catalog, result.rows)
     db.flush()
     audit.log(db, "questionnaire", catalog.id, f"import_{modus}")
     db.commit()

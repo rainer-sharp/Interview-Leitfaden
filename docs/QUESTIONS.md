@@ -136,3 +136,19 @@ Damit ist auch die offene Frage der SPEC „Einzelnutzer oder mehrere Interviewe
 48. **Audit-Log** speichert jetzt die Benutzer-ID (ohne Fremdschlüssel, damit Löschen das Log nicht ändert).
 49. **Bewusst nicht enthalten** (für Internet-Betrieb nötig): Zwei-Faktor-Anmeldung, Passwort-Vergessen per E-Mail,
     Sperre je Konto statt je IP, Passwortrichtlinien über die Mindestlänge hinaus.
+
+## Paket 17: Fragenkatalog mit KI erstellen (Auftrag aus dem Chat)
+
+Entscheidungen des Auftraggebers: Prompt automatisch, vor dem Start ansehbar und änderbar; Ergebnis als neuer
+Katalog bzw. neue Version bei gleichem Namen; Fragetypen nur `text`, `skala`, `ja_nein`; derselbe LLM-Server wie für
+die Auswertungen.
+
+50. **Antwortformat JSON** (`{"fragen": [...]}`) statt CSV: robuster gegen Semikolons und Zeilenumbrüche im Text.
+    Die Antwort läuft durch denselben Parser wie ein Datei-Import, es gelten dieselben Prüfungen.
+51. **Kein Vorschau-Schritt:** importiert wird automatisch (Wunsch des Auftraggebers). Da bestehende Kataloge nie
+    verändert werden, lässt sich ein unpassender Entwurf einfach löschen.
+52. **Mehr Fragen als gewünscht** werden auf die gewünschte Anzahl gekürzt, weniger werden mit Hinweis übernommen.
+    Typ `auswahl` (falls das Modell ihn doch liefert) wird zu `text`.
+53. **Systemanweisung fest** im Code (nicht in den Einstellungen): Der anpassbare Teil ist der Prompt je Auftrag.
+    Ein Auftrag je Gruppe; ein neuer ersetzt die Anzeige des vorigen, der erzeugte Katalog bleibt.
+54. **Vorhandene Kataloge der Gruppe** gehen nicht in den Prompt ein; wer Bezug darauf will, ergänzt den Prompt.

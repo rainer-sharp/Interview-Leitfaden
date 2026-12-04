@@ -238,3 +238,20 @@ export interface ProjectMemberInfo {
   name: string
   benutzername: string
 }
+
+export interface CatalogGeneration {
+  status: EvaluationStatus
+  anzahl: number
+  name: string
+  prompt: string
+  fehler: string
+  hinweise: string
+  modell: string
+  fragen: number
+  questionnaire_id: number | null
+  katalog_version: number | null
+  gestartet_am: string | null
+  fertig_am: string | null
+  projekt_beschreibung: boolean
+  gruppe_beschreibung: boolean
+}

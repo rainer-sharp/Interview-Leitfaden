@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.api.access import current_user
 from app.api.auth import router as auth_router
 from app.api.backup import router as backup_router
+from app.api.catalog_generation import router as catalog_generation_router
 from app.api.catalogs import router as catalogs_router
 from app.api.evaluation import router as evaluation_router
 from app.api.imports import router as imports_router
@@ -67,7 +68,7 @@ def health() -> dict[str, str]:
 app.include_router(auth_router, prefix="/api")
 for protected in (
     projects_router, catalogs_router, imports_router, interviews_router, recordings_router, evaluation_router,
-    settings_router, llm_router, backup_router, users_router,
+    catalog_generation_router, settings_router, llm_router, backup_router, users_router,
 ):
     app.include_router(protected, prefix="/api", dependencies=[Depends(current_user)])
 

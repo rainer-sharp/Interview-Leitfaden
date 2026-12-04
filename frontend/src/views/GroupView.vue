@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { api } from '../api'
+import CatalogGenerationPanel from '../components/CatalogGenerationPanel.vue'
 import { followProject, loadProjects, projects } from '../stores/project'
 import type { Group, QuestionnaireSummary } from '../types'
 
@@ -154,6 +155,13 @@ onMounted(load)
           <button class="btn">Anlegen</button>
         </form>
       </section>
+
+      <CatalogGenerationPanel
+        :group-id="id"
+        :project-id="group.projekt_id"
+        :context="group.beschreibung"
+        @created="load"
+      />
     </template>
   </main>
 </template>

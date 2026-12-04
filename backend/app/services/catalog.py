@@ -2,7 +2,8 @@ from collections.abc import Sequence
 
 from sqlalchemy.orm import Session
 
-from app.models import Question, Questionnaire
+from app.importers.parser import Row
+from app.models import Group, Question, Questionnaire
 
 
 class OrderMismatch(ValueError):
@@ -12,6 +13,29 @@ class OrderMismatch(ValueError):
 def next_version(db: Session, group_id: int, name: str) -> int:
     versions = db.query(Questionnaire.version).filter_by(group_id=group_id, name=name).all()
     return max((v for (v,) in versions), default=0) + 1
+
+
+def new_catalog_or_version(db: Session, group: Group, name: str) -> Questionnaire:
+    """Neuer Katalog; gibt es den Namen in der Gruppe schon, dessen nächste Version."""
+    catalog = Questionnaire(group=group, name=name, version=next_version(db, group.id, name))
+    db.add(catalog)
+    return catalog
+
+
+def add_rows(catalog: Questionnaire, rows: Sequence[Row]) -> None:
+    """Fragen lückenlos nummeriert hinter dem Bestand anhängen (im Katalog zählt nur die Reihenfolge)."""
+    offset = max((q.position for q in catalog.questions), default=0)
+    for number, row in enumerate(rows, start=offset + 1):
+        catalog.questions.append(
+            Question(
+                position=number,
+                abschnitt=row.abschnitt,
+                text=row.frage,
+                hinweis=row.hinweis,
+                pflicht=row.pflicht,
+                typ=row.typ,
+            )
+        )
 
 
 def append_question(catalog: Questionnaire, **fields) -> Question:

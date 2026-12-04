@@ -203,13 +203,15 @@ def test_delete_while_running_discards(client, project, auto_model):
 
 
 def test_shared_worker_runs_interviews_first(monkeypatch):
+    from app.services import catalog_generation as cg
     from app.services import project_analysis as pa
 
     order = []
     monkeypatch.setattr(evaluation, "process_next", lambda: order.append("interview") or len(order) < 2)
     monkeypatch.setattr(pa, "process_next", lambda: order.append("projekt") or False)
+    monkeypatch.setattr(cg, "process_next", lambda: order.append("katalog") or False)
     assert evaluation._process_any() is True and order == ["interview"]
-    assert evaluation._process_any() is False and order == ["interview", "interview", "projekt"]
+    assert evaluation._process_any() is False and order == ["interview", "interview", "projekt", "katalog"]
 
 
 # ------------------------------------------------------------------ Kürzen bei großen Projekten

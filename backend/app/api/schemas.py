@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Optional200 = Annotated[str, StringConstraints(strip_whitespace=True, max_length=200)]
@@ -281,3 +281,30 @@ class LlmCheckOut(ServerCheckOut):
 
 
 InterviewOut.model_rebuild()
+
+
+class CatalogGenerationIn(BaseModel):
+    anzahl: Annotated[int, Field(ge=1, le=100)]
+    name: Name
+    # leer = den Prompt beim Start automatisch aus den Beschreibungen erstellen
+    prompt: Annotated[str, StringConstraints(max_length=50_000)] = ""
+
+
+class CatalogGenerationOut(BaseModel):
+    """status „keine“, solange für die Gruppe noch kein Katalog mit KI erstellt wurde."""
+
+    status: Literal["keine", "wartend", "laeuft", "fertig", "fehler"]
+    anzahl: int = 0
+    name: str = ""
+    prompt: str = ""
+    fehler: str = ""
+    hinweise: str = ""
+    modell: str = ""
+    fragen: int = 0
+    questionnaire_id: int | None = None
+    katalog_version: int | None = None
+    gestartet_am: datetime | None = None
+    fertig_am: datetime | None = None
+    # Stand jetzt, für Hinweise vor dem Start
+    projekt_beschreibung: bool
+    gruppe_beschreibung: bool

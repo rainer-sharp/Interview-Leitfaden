@@ -4,12 +4,21 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+### Added
+
+- Create a question catalog for a group with AI: the app builds a prompt from the project and group descriptions,
+  the desired number of questions and a description of the import format (viewable and editable before starting).
+  The same LLM server as for the evaluations generates the questions, which are imported automatically as a new
+  catalog, or as a new version if the name already exists. Question types `text`, `skala` and `ja_nein`.
+
 ### Changed
 
 - Version number from the release tag (`git describe --tags`) instead of the commit id, shown in a footer on every
   page together with license and project link; `scripts/update.sh` builds with this version.
 - Project and group descriptions can span several lines: larger, resizable input fields; line breaks are kept in
   the lists, on the detail pages and in the PDF of the project analysis.
+- `scripts/anleitung-pdf.sh` (`make anleitung-pdf`) regenerates the user manual PDF from the Markdown source;
+  layout in `docs/anleitung-pdf.css`.
 - README: the complete workflow can run locally without any cloud service, from recording the interview (e.g. with
   Linphone or OBS Studio) to transcription and AI evaluation on your own servers; models used during development.
 

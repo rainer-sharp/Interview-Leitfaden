@@ -18,6 +18,7 @@ Akzeptanzkriterien stehen in docs/SPEC.md („Arbeitspakete als Prompts“). Abw
 - [x] 14 Projekte: Gruppen und Interviews je Projekt, Projekt kopieren (mit Gruppen/Katalogen), KI-Anweisung je Projekt
 - [x] 15 Projekt: alle Interviews/Transkripte als Markdown/JSON, KI-Analyse mit Kurzzusammenfassung, Export MD/PDF
 - [x] 16 Mehrbenutzer (Intranet): Konten mit Rollen Admin/Interviewer, Projektzuordnung, Benutzerverwaltung, Mein Konto
+- [x] 17 Fragenkatalog je Gruppe mit KI erstellen (Prompt aus Projekt-/Gruppenbeschreibung inkl. Importformat, automatischer Import)
 
 ## Offen
 
@@ -44,6 +45,10 @@ Akzeptanzkriterien stehen in docs/SPEC.md („Arbeitspakete als Prompts“). Abw
 - Paket 15: E2E (`e2e/projects.spec.ts`, zweiter Test) lief hier nicht (libatk fehlt). Sehr große Projekte werden
   gekürzt statt per Map-Reduce analysiert (siehe QUESTIONS 40).
 - Paket 16: E2E (`e2e/users.spec.ts`, angepasster Login in allen E2E-Tests) lief hier nicht (libatk fehlt).
+- Paket 17: Live gegen den vLLM-Server geprüft (8 Fragen in 34 s, Antwort ohne Fehler importierbar). Kein E2E-Test,
+  weil E2E keinen LLM-Server hat; Backend-Tests mit Attrappe des Modells. Backend-Tests liefen mit Python 3.11, weil
+  in der Entwicklungsumgebung Python 3.12 fehlt (`.venv` defekt, `make setup` nötig). Fragetyp `auswahl` bewusst
+  ausgeschlossen, solange das Importformat keine Antwortoptionen kennt.
   Update gegen eine Datenbank vom Stand 0005 mit echtem uvicorn geprüft. Kein Internet-Betrieb (QUESTIONS 49).
 - Version 2 laut SPEC: Folgefragen, Antwort-Typen, Zeitmessung, Gruppenauswertung. (LLM-Zusammenfassung je
   Interview: Paket 12; über mehrere Interviews einer Gruppe noch offen.)

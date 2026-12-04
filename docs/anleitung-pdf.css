@@ -1,0 +1,27 @@
+/* Gestaltung von docs/Bedienungsanleitung.pdf; erzeugt mit scripts/anleitung-pdf.sh (pandoc + WeasyPrint). */
+@page { size: A4; margin: 2.2cm 2cm 2.4cm;
+  @bottom-left { content: "Interview-Leitfaden – Bedienungsanleitung"; font-family: "DejaVu Sans", sans-serif; font-size: 8pt; color: #888; }
+  @bottom-right { content: "Seite " counter(page) " von " counter(pages); font-family: "DejaVu Sans", sans-serif; font-size: 8pt; color: #888; } }
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+body { font-family: "DejaVu Sans", sans-serif; font-size: 9.6pt; line-height: 1.5; color: #1c1f1e; }
+.cover { height: 24cm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+.cover .brand { color: #175a54; font-size: 11pt; font-weight: bold; letter-spacing: .05em; text-transform: uppercase; }
+.cover h1 { font-size: 30pt; margin: 6pt 0 10pt; border: none; }
+.cover .sub { font-size: 13pt; color: #444; }
+.cover .meta { margin-top: 40pt; font-size: 9pt; color: #666; border-top: 1pt solid #ccc; padding-top: 8pt; }
+h2 { font-size: 14pt; color: #175a54; margin: 22pt 0 6pt; padding-bottom: 3pt; border-bottom: .6pt solid #c9d8d6;
+     page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 14pt 0 4pt; page-break-after: avoid; }
+p { margin: 0 0 6pt; } ul, ol { margin: 0 0 7pt; padding-left: 15pt; } li { margin: 0 0 2pt; }
+a { color: #175a54; text-decoration: none; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; background: #f1f3f2; padding: 0 2pt; border-radius: 2pt; }
+pre { background: #f4f6f5; border: .5pt solid #dde3e1; border-radius: 3pt; padding: 6pt 8pt; font-size: 8.4pt;
+      line-height: 1.35; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; page-break-inside: auto; }
+th { background: #e8f1f0; color: #124844; text-align: left; font-weight: bold; }
+th, td { border: .5pt solid #cfd8d6; padding: 3pt 5pt; vertical-align: top; }
+tr { page-break-inside: avoid; }
+blockquote { margin: 6pt 0 10pt; padding: 5pt 9pt; background: #fbf6e8; border-left: 3pt solid #d6a73a; color: #3d3423; }
+blockquote p:last-child { margin: 0; }
+hr { border: none; border-top: .6pt solid #ddd; margin: 12pt 0; }
