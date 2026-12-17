@@ -17,6 +17,8 @@ services:
       timeout: 5s
       retries: 3
     restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   backup:
     image: alpine:3.20
